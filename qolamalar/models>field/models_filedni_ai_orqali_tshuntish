@@ -1,0 +1,108 @@
+==================================================
+Django Model Field’lari — O'zbek tilida tushuntirish
+==================================================
+
+Bu fayl sizga Django’da models.py yaratishda yordam beradi.
+Har bir field (maydon) qanday ishlashini tushunish oson bo'ladi.
+
+──────────────────────────────────────────────────
+
+1. CharField — Qisqa matn (ism, nom, sarlavha)
+
+   name = models.CharField(
+       verbose_name="Admin panelda ko'rinadigan nom",
+       max_length=255  # Majburiy! Maksimal 255 ta belgi
+   )
+
+   - Misol: "Frontend", "Ali", "Kurs nomi"
+   - max_length — har doim berish kerak!
+
+──────────────────────────────────────────────────
+
+2. SlugField — URL uchun so'z (harflar, raqamlar, tire)
+
+   slug = models.SlugField(
+       max_length=100,
+       unique=True  # Takrorlanmasligi uchun
+   )
+
+   ❌ "id" deb nomlash yomon fikr!
+      Chunki Django avtomatik "id" (raqam) yaratadi.
+
+   ✅ To'g'ri nom: slug, url_name, code
+
+   - Misol: "frontend-kurs", "backend-2025"
+
+──────────────────────────────────────────────────
+
+3. ForeignKey — Bitta obyektga bog'lash (1 ga ko'p)
+
+   direction = models.ForeignKey(
+       Burning,                    # Bog'lanayotgan model nomi
+       on_delete=models.CASCADE,   # Agar "Burning" o'chib ketsa, bu ham o'chadi
+       related_name="infarations"  # Orqaga murojaat qilish uchun
+   )
+
+   ⚠️ on_delete — MAJBURIY! 3 ta asosiy variant:
+      - CASCADE: Bog'langan model o'chib ketsa, joriy model ham o'chadi.
+      - PROTECT: Agar bog'langan modelga bog'langan ma'lumot bo'lsa, o'chirish mumkin EMAS.
+      - SET_NULL: Agar bog'langan model o'chib ketsa, maydon "NULL" bo'ladi (bunda null=True bo'lishi kerak).
+
+──────────────────────────────────────────────────
+
+4. ManyToManyField — Ko'p ga ko'p bog'lanish
+
+   select_branch = models.ManyToManyField(
+       Branch,
+       related_name="infarations"
+   )
+
+   ❌ ManyToManyFieldga "on_delete" BERISH MUMKIN EMAS!
+
+   - Misol: Bir talaba bir nechta filialga borishi mumkin.
+     Bir filialda bir nechta talaba o'qishi mumkin.
+
+──────────────────────────────────────────────────
+
+5. PositiveIntegerField — Faqat 0 yoki musbat butun son
+
+   views = models.PositiveIntegerField(default=0)
+
+   - Foydalanish: Ko'rishlar soni, ball, yosh, narx.
+
+──────────────────────────────────────────────────
+
+6. BooleanField — Ha/Yo'q qiymat (chekboks)
+
+   is_active = models.BooleanField(default=True)
+
+   - Admin panelda chekboks sifatida ko'rinadi.
+   - default=True → standart holat "Ha".
+
+──────────────────────────────────────────────────
+
+7. TextField — Uzun matn (izoh, fikr, tavsif)
+
+   thought = models.TextField(
+       blank=False,   # Formda to'ldirish SHART
+       null=False     # Ma'lumotlar bazasida NULL bo'lishi MUMKIN EMAS
+   )
+
+   ⚠️ Farqi:
+      - blank → forma (HTML/form) uchun
+      - null  → ma'lumotlar bazasi (PostgreSQL, SQLite) uchun
+
+   ✅ Agar foydalanuvchi shu maydonni to'ldirmasa, xato chiqadi.
+
+──────────────────────────────────────────────────
+
+QO'SHIMCHA MASLAHATLAR:
+
+• Har doim "verbose_name" berish tavsiya etiladi — admin panelda tushunarli ko'rinadi.
+• "unique=True" — bu maydondagi qiymat boshqa qatorlarda takrorlanmasligi kerak.
+• "default" — agar foydalanuvchi hech nima kiritmasa, standart qiymat.
+• "null=True" + "blank=True" — agar maydon ixtiyoriy bo'lsa (faqat ForeignKey yoki foydali maydonlar uchun).
+
+==================================================
+Tayyorlandi: Sizning Django loyihangiz uchun
+==================================================

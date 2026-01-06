@@ -1,0 +1,68 @@
+🌐 Django’da WSGI va ASGI nima?
+
+Django — bu web-framework, ya’ni u brauzerdan keladigan so‘rovlarni (HTTP request) qabul qilib, javob (response) qaytaradi.
+Lekin Django o‘zi buni to‘g‘ridan-to‘g‘ri qilolmaydi — bu ishni server interfeysi degan narsa bajaradi.
+Shu yerda ikkita muhim texnologiya mavjud 👇
+Texnologiya	To‘liq nomi	Django versiyasi
+🧩 WSGI	Web Server Gateway Interface	Django 3.0 gacha (klassik usul)
+⚡ ASGI	Asynchronous Server Gateway Interface
+--------------------------------------------------------------------------------------------------------------------
+from django.db import models
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    age = models.IntegerField()
+    grade = models.CharField(max_length=10)
+    def __str__(self):
+
+        return self.name
+odels ga shular yoziladi va
+1.save()
+student = Student(name="Ali", age=16, grade="10A")
+student.save()
+malumot qoshadi
+
+3. objects.all()
+Barcha yozuvlarni (recordlarni) chiqaradi.
+students = Student.objects.all()
+
+4. objects.filter()
+Filtrlash uchun ishlatiladi (ya’ni WHERE sharti).
+ten_b_students = Student.objects.filter(grade="10B")
+
+5. objects.get()
+Bitta yozuvni olish uchun (agar 1 ta bo‘lsa).
+student = Student.objects.get(id=1)
+
+6. objects.exclude()
+Berilgan shartga mos bo‘lmagan ma’lumotlarni oladi.
+ not_10b = Student.objects.exclude(grade="10B")
+
+7. objects.order_by()
+Ma’lumotlarni tartiblash.
+students = Student.objects.order_by("age")       # yosh bo‘yicha o‘sish tartibida
+tudents = Student.objects.order_by("-age")      # kamayish tartibida
+
+8. count()
+Nechta yozuv borligini hisoblaydi.
+Student.objects.count()
+
+9. update()
+Bir nechta yozuvlarni yangilash.
+Student.objects.filter(grade="10A").update(grade="11A")
+
+10. delete()
+Ma’lumotni o‘chirish.
+Student.objects.get(id=3).delete()
+
+11. values() / values_list()
+Ma’lumotni lug‘at (dict) yoki ro‘yxat (list) sifatida qaytaradi.
+Student.objects.values("name", "grade")
+Student.objects.values_list("name", flat=True)
+-------------------------------------------------------------terminal vazilafar
+    pip install djangorestframework = django yuklab olish uchun ishlatyiladi
+    django-admin startproject broject_setings . = jangoani sozlarni saqlash
+    python manage.py startapp products_app = cod yozadigan fayil uchun
+    python manage.py makemigrations = tablearni qoshiadi 1
+    python manage.py migrate = tabelarni qoshib kealadi  2 kemtaket yoziladi
+    python manage.py createsuperuser = admin panel uyaratadi 3
+-------------------------------------------------------------

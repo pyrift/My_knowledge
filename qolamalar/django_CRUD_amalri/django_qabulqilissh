@@ -1,0 +1,4 @@
+hutub honalr
+from rest_framework import generics     ===   bu kutub hona APIviws orqali yartilaadigan kutub honlarrni 5 tasni afromatik yartiberadi
+from .models import Databersni nomi    === data bseni olish
+from .serializers import Class  === serializersdagi "__all_" yoki ["columnlar"] clas nomi yoziladi

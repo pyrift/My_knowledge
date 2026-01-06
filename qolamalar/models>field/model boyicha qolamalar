@@ -1,0 +1,15 @@
+bir nechat clauminlar bilan tshurtiberman
+maslan
+name = models.CharField(verbose_name = "bu yerga admin panelda nima nom bilan korinishi yoziladi", max_length = maksimlar  belgialr )
+
+id = models.SlugField(max_length = 100 , unique =True ) ||||| bu ham idni 1 turi lekin harlardan boladi hamda unique 1 hil id lar bolsishni oldini oladi
+
+name = models.ForeKey(modleni_nomi ,on_delete=models.PROTECT, related_name ='mursjoat qilish uchun')  bu yeerda modleni_nomi ga birik tirligan models desaham boladi agar birigan model ochib ketsa modelhamm turaveradi  agar ochib keetishni istasagiz CASCADE de kiritsh mumkun hudi bu 1 videoga komen yozishh va agar video ochib kesa comentlar turadi desaham boladi hamda agar  CASCADE qolisa videochib ketsa omentlarham ochadi degani
+
+name = modeles.ManyToManyField(modleni_nomi ,on_delete=models.PROTECT)
+
+name = modeles,PositivenIntegerField(defailt = 0) nechta odmalrni korilgani bilish uchun iishtaish mumkun
+
+chekbox = models.BooleanField(defailt = True )
+
+text = models.TextField(blank = False) foydaluchi bu joyni tolirimasa txt qoyilmadi  degan moni bilidradi
